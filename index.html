@@ -183,7 +183,7 @@ button,select,input,textarea{font-family:inherit}
 .t1d-kick--muted{color:var(--navy);opacity:.5}
 .t1d-h{font-size:28px;line-height:36px;font-weight:500;max-width:486px;margin-top:32px!important}
 .t1d-note{font-size:16px;line-height:28px;opacity:.7}
-.t1d-panel{grid-column:1/-1;background:#ECF2FE;border:1px solid rgba(0,0,0,.12);border-radius:16px;padding:63px 63px 64px}
+.t1d-panel{grid-column:1/-1;background:#FFFFFF;border:1px solid rgba(0,0,0,.12);border-radius:16px;padding:63px 63px 64px}
 /* 2027 Readiness */
 .t1d-ready{display:grid;grid-template-columns:minmax(520px,1fr) minmax(0,632px);column-gap:48px;padding-right:116px;min-height:498px}
 .t1d-ready .t1d-col{display:flex;flex-direction:column}
@@ -291,7 +291,7 @@ button,select,input,textarea{font-family:inherit}
 .t1d-pt-end img{display:block;flex:none}
 .t1d-pt-icon{width:36px;height:36px;margin:0 -2px}
 /* Mean score: the -14 to +14 scale, drawn to scale. Light lines at ±7, the dots at their values (they overlap), the values to their right */
-.t1d-meanbar{grid-column:2;grid-row:1;position:relative;height:57px;background:linear-gradient(90deg,transparent calc(25% - .5px),#E9ECF3 calc(25% - .5px) calc(25% + .5px),transparent 0 calc(75% - .5px),#E9ECF3 0 calc(75% + .5px),transparent 0),#fff}
+.t1d-meanbar{grid-column:2;grid-row:1;position:relative;height:57px;background:linear-gradient(90deg,transparent calc(25% - .5px),#E9ECF3 calc(25% - .5px) calc(25% + .5px),transparent 0 calc(75% - .5px),#E9ECF3 0 calc(75% + .5px),transparent 0),#F3F6FE}   /* pale tint, so the bar still shows on the white panel */
 .t1d-meanbar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#0F1D45}
 /* A grey line from the lowest score to the highest, under the dots */
 .t1d-mean-range{position:absolute;top:50%;left:calc(50% + var(--lo) * 50% / 14);width:calc((var(--hi) - var(--lo)) * 50% / 14);height:4px;margin-top:-2px;background:#AEB6CC;transform-origin:left center}
@@ -307,7 +307,7 @@ button,select,input,textarea{font-family:inherit}
 .t1d .t1d-es-labels{grid-row:3;padding:22px 0 0;margin-top:4px!important}
 .t1d-es-labels li{height:29px;margin-bottom:5px;display:flex;align-items:center;justify-content:flex-end;font-size:20px;line-height:30px;font-weight:300;white-space:nowrap}
 /* Effect size: shaded by band, white for small (under 0.2) out to the deepest blue for large (0.8 and over) */
-.t1d-es{grid-column:2;grid-row:3;position:relative;background:linear-gradient(90deg,#D9E2FB 10%,#E7ECFC 10% 25%,#F1F4FE 25% 40%,#fff 40% 60%,#F1F4FE 60% 75%,#E7ECFC 75% 90%,#D9E2FB 90%);box-shadow:inset 0 0 0 1px rgba(16,29,70,.06);height:141px;padding-top:22px;margin-top:4px}
+.t1d-es{grid-column:2;grid-row:3;position:relative;background:linear-gradient(90deg,#D9E2FB 10%,#E7ECFC 10% 25%,#F1F4FE 25% 40%,#F7F9FF 40% 60%,#F1F4FE 60% 75%,#E7ECFC 75% 90%,#D9E2FB 90%);box-shadow:inset 0 0 0 1px rgba(16,29,70,.06);height:141px;padding-top:22px;margin-top:4px}
 .t1d-es::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:#0F1D45}
 .t1d-es-row{position:relative;height:29px;margin-bottom:5px}
 .t1d-bar{position:absolute;top:0;bottom:0;left:50%;width:var(--w)}
