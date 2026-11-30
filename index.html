@@ -105,12 +105,15 @@ button,select,input,textarea{font-family:inherit}
 /* The pinned scene: the lockup sits centred in the stage, the rings (canvas) rise up behind it. t1-ring.js sets .t1ring's height. */
 .t1ring{--ring:min(calc(720 * var(--u)),calc(var(--stage) * .8),83vw);position:relative;height:300svh}
 .t1ring-stage{position:sticky;top:var(--t1-top,64px);height:var(--stage);overflow:hidden;
-  /* Faint grid, as on the main site's homepage but reversed out of the navy: 96px squares (slightly stronger lines),
-     each split 4 by 4 into 24px squares, centred on the screen */
+  /* Faint grid, as on the main site's homepage but reversed out of the navy: 80px squares (slightly stronger lines),
+     each split 4 by 4 into 20px squares, centred on the screen */
   --grid-major:rgba(255,255,255,.07);--grid-minor:rgba(255,255,255,.025);
   background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
     linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
-  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center center}
+  background-size:80px 80px,80px 80px,20px 20px,20px 20px;
+  /* 80px squares (the same as the page margin), each split 4 by 4 into 20px squares. Centring each layer on its own would leave
+     the 20px lines 10px out of step with the 80px ones; shifting the small grid 10px makes every big square's outline one of the small lines */
+  background-position:center center,center center,calc(50% + 10px) calc(50% + 10px),calc(50% + 10px) calc(50% + 10px)}
 .t1ring canvas{position:absolute;inset:0;width:100%;height:100%}
 .t1x-intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--x)}
 .t1x-kick{margin:0 0 max(16px,calc(24 * var(--u)));font-size:max(13px,calc(16 * var(--u)));font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-box:trim-both cap alphabetic}
@@ -147,7 +150,10 @@ button,select,input,textarea{font-family:inherit}
   --grid-major:rgba(255,255,255,.07);--grid-minor:rgba(255,255,255,.025);
   background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
     linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
-  background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center center}
+  background-size:80px 80px,80px 80px,20px 20px,20px 20px;
+  /* 80px squares (the same as the page margin), each split 4 by 4 into 20px squares. Centring each layer on its own would leave
+     the 20px lines 10px out of step with the 80px ones; shifting the small grid 10px makes every big square's outline one of the small lines */
+  background-position:center center,center center,calc(50% + 10px) calc(50% + 10px),calc(50% + 10px) calc(50% + 10px)}
 .t1b-ring canvas{position:absolute;inset:0;width:100%;height:100%}
 /* Captions: Efficiency on the left, Empathy on the right; t1b-ring.js moves them up through the stage with the scroll */
 .t1b-cap{position:absolute;top:0;display:flex;flex-direction:column;gap:max(14px,calc(26 * var(--u)));visibility:hidden;will-change:transform}
