@@ -11,6 +11,32 @@
 (function () {
   'use strict';
 
+  /* ---------- Our approach boxes: line the body copy up ----------
+     A subheading can wrap to more lines than its neighbours. Every subheading in the same row of
+     boxes is given the height of the tallest, so the body copy starts level across the row. */
+  var steps = [].slice.call(document.querySelectorAll('.apx-steps li'));
+  function levelSteps() {
+    var subs = steps.map(function (li) { return li.querySelector('.apx-sub'); });
+    subs.forEach(function (s) { if (s) s.style.minHeight = ''; });
+    var rows = {};
+    steps.forEach(function (li, i) {
+      if (!subs[i] || !li.offsetWidth) return;
+      var top = Math.round(li.getBoundingClientRect().top);
+      (rows[top] = rows[top] || []).push(subs[i]);
+    });
+    Object.keys(rows).forEach(function (k) {
+      var tallest = Math.max.apply(null, rows[k].map(function (s) { return s.getBoundingClientRect().height; }));
+      rows[k].forEach(function (s) { s.style.minHeight = tallest + 'px'; });
+    });
+  }
+  if (steps.length) {
+    levelSteps();
+    window.addEventListener('resize', levelSteps);
+    window.addEventListener('hashchange', function () { setTimeout(levelSteps, 0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(levelSteps);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) levelSteps(); }).observe(steps[0]);
+  }
+
   var row = document.querySelector('#apx-scale .apx-rscale');
   if (!row) return;
   var rates = [].slice.call(row.querySelectorAll('.apx-rate'));
