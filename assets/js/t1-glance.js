@@ -27,10 +27,41 @@
   window.addEventListener('prophet:screen', function () { setTimeout(placeValues, 0); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeValues);
 
+  // Seniority landscape chart: hover a dot for its level and score, in a tooltip of the dot's colour (the seesaw tooltip's style)
+  var drivers = document.getElementById('drivers');
+  if (drivers) {
+    var tip = document.createElement('div');
+    tip.className = 't1d-tip';
+    tip.setAttribute('role', 'tooltip');
+    drivers.appendChild(tip);
+    drivers.addEventListener('mouseover', function (e) {
+      var dot = e.target.closest('.ddot');
+      if (!dot) return;
+      var d = dot.getBoundingClientRect(), b = drivers.getBoundingClientRect();
+      tip.textContent = dot.getAttribute('data-tip');
+      tip.style.setProperty('--tip', getComputedStyle(dot).backgroundColor);
+      tip.style.left = (d.left + d.width / 2 - b.left).toFixed(1) + 'px';
+      tip.style.top = (d.top - b.top).toFixed(1) + 'px';
+      tip.classList.add('is-on');
+    });
+    drivers.addEventListener('mouseout', function (e) { if (e.target.closest('.ddot')) tip.classList.remove('is-on'); });
+  }
+
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  // Seniority recommendations: the rows fade in one after another, once, when the table comes into view
+  document.querySelectorAll('.sx-part--recs .sx-table').forEach(function (table) {
+    table.classList.add('will-fade');
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      table.classList.add('is-in');
+      io.disconnect();
+    }, { threshold: [0.25] });
+    io.observe(table);
+  });
+
   var SHOW_AT = 0.5;   // play once this much of a chart is on screen
-  charts.forEach(function (chart) {
+  charts.concat([].slice.call(document.querySelectorAll('.sml, #drivers, .sx-split'))).forEach(function (chart) {   // and Seniority's two charts, and the Sectors 12/14 figure
     chart.classList.add('will-play');
     var io = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting) placeValues();

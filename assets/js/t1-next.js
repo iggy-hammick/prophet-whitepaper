@@ -9,13 +9,23 @@
   var bars = [].slice.call(document.querySelectorAll('.t1-next'));
   if (!bars.length) return;
 
+  // The intro has finished (or been cut short by a hover): from now on the circle simply rests in place
+  function settle(bar) { bar.classList.add('is-settled'); }
+  bars.forEach(function (bar) {
+    bar.addEventListener('mouseenter', function () { if (bar.classList.contains('is-in')) settle(bar); });
+    bar.addEventListener('focus', function () { if (bar.classList.contains('is-in')) settle(bar); });
+  });
+
   function check() {
     bars.forEach(function (bar) {
       if (bar.classList.contains('is-in') || !bar.offsetWidth) return;
       var cover = bar.previousElementSibling, b = bar.getBoundingClientRect();
       var coveredTo = cover ? cover.getBoundingClientRect().bottom : -Infinity;   // the page above hides the bar down to here
       var shown = Math.min(b.bottom, window.innerHeight) - Math.max(b.top, coveredTo);
-      if (shown >= b.height / 2) bar.classList.add('is-in');
+      if (shown >= b.height / 2) {
+        bar.classList.add('is-in');
+        setTimeout(function () { settle(bar); }, 3200);   // after the pop-in and the two nudges
+      }
     });
   }
   window.addEventListener('scroll', check, { passive: true });
